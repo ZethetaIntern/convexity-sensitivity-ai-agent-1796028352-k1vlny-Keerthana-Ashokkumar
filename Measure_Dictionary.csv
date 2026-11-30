@@ -1,0 +1,73 @@
+measure,folder,description,format,python_expected_value
+Portfolio Market Value,1 Portfolio,Total market value in INR (file scale = INR 3.2 crore).,"#,##0",32059345.970000003
+Bond Count,1 Portfolio,Number of bonds in the current filter context.,"#,##0",300
+Portfolio Mod Duration,1 Portfolio,MV-weighted modified duration from first-principles analytics.,0.00,4.336088008018358
+Portfolio Mac Duration,1 Portfolio,MV-weighted Macaulay duration.,0.00,4.4726072671061745
+Portfolio Convexity,1 Portfolio,MV-weighted convexity (years squared).,0.0,45.22292905882762
+Portfolio DV01 INR,1 Portfolio,INR price change per 1bp parallel move; FX-converted (the brief's formula ignores FX).,"#,##0",14083.525175649447
+Portfolio Mod Duration (Supplied),1 Portfolio,"Same, using the duration column supplied in the CSV.",0.00,4.203127659332253
+Portfolio Convexity (Supplied),1 Portfolio,"Same, using the supplied convexity.",0.0,44.06119917152948
+Duration Gap Supplied vs Exact,1 Portfolio,Data-quality KPI: supplied minus exact portfolio duration.,0.000,-0.13296034868610462
+Weighted YTM,1 Portfolio,MV-weighted yield to maturity.,0.00%,0.07281423738529873
+Weighted Maturity,1 Portfolio,MV-weighted years to maturity.,0.0,6.1874871318630955
+Weighted Coupon,1 Portfolio,MV-weighted coupon rate.,0.00%,0.06854384685265617
+Callable Bond Count,1 Portfolio,Bonds with an embedded call option (can show negative convexity).,"#,##0",17
+Duration Contribution,2 Contribution,Years of portfolio duration contributed by the selected bonds (weights fixed to the total portfolio).,0.000,4.336088008018358
+Duration Share %,2 Contribution,Share of duration risk within the current slicer selection.,0.0%,1.0
+Convexity Contribution,2 Contribution,Convexity contributed by the selected bonds.,0.00,45.22292905882762
+DV01 Share %,2 Contribution,Share of DV01 within the slicer selection.,0.0%,1.0
+MV Share %,2 Contribution,Market-value weight of the selection.,0.0%,1.0
+Duration Rank by Rating,2 Contribution,Rank of each credit rating by duration contribution.,0,
+Sector HHI,2 Contribution,Herfindahl index of sector concentration (1 = single sector).,0.000,0.3940943178848541
+Top Rating Share,2 Contribution,Market-value share of the largest rating bucket.,0.0%,0.5755609361858731
+Shock (bps),3 Price Impact,"What-if parameter: parallel yield shock chosen on the slicer (table Shock = GENERATESERIES(-300, 300, 10)).",0,0
+Duration PnL at Shock,3 Price Impact,Linear (duration) P&L for the selected shock.,"#,##0",0
+Convexity PnL at Shock,3 Price Impact,Second-order (convexity) P&L; always >= 0 for positive convexity.,"#,##0",0
+Total PnL at Shock,3 Price Impact,Duration + convexity approximation.,"#,##0",0
+Total PnL % at Shock,3 Price Impact,Approximate % change in portfolio value.,0.00%,0
+Convexity Share of Move,3 Price Impact,How much of the move is convexity - grows with shock size.,0.0%,0
+Full Reprice PnL (Selected Stress),3 Price Impact,Exact repricing P&L of the stress scenario(s) in context (table StressScenarios).,"#,##0",-7684522.273633448
+Approximation Error (Selected Stress),3 Price Impact,Duration+convexity (parallel only) minus exact: shows what ignoring twist/butterfly costs.,"#,##0",-11517.955656639882
+Scenario Count,4 Monte Carlo,Number of Monte Carlo scenarios in context.,"#,##0",1000
+Mean Scenario PnL,4 Monte Carlo,Average P&L across scenarios.,"#,##0",89686.47748037995
+PnL Std Dev,4 Monte Carlo,Standard deviation of scenario P&L.,"#,##0",1419505.810344358
+VaR 95,4 Monte Carlo,"95% Value-at-Risk (loss shown positive), 1-year horizon, full repricing, 3-factor correlated scenarios.","#,##0",2124320.926441135
+VaR 99,4 Monte Carlo,99% Value-at-Risk.,"#,##0",2971932.4838605355
+CVaR 95,4 Monte Carlo,Expected shortfall: average loss in the worst 5% of scenarios.,"#,##0",2625582.5774791287
+CVaR 99,4 Monte Carlo,Expected shortfall at 99%.,"#,##0",3304046.642920763
+VaR 95 % of MV,4 Monte Carlo,VaR as a share of portfolio value.,0.00%,0.06626214173018373
+VaR 99 % of MV,4 Monte Carlo,99% VaR as a share of value.,0.00%,0.09270097046401272
+Max Scenario Loss,4 Monte Carlo,Worst simulated loss.,"#,##0",3785239.619650692
+Max Scenario Gain,4 Monte Carlo,Best simulated gain.,"#,##0",4873987.412339458
+Probability of Loss,4 Monte Carlo,Share of scenarios with negative P&L.,0.0%,0.487
+"VaR 95 (Duration+Convexity, parallel only)",4 Monte Carlo,VaR if only the parallel factor is modelled.,"#,##0",2085368.610617794
+VaR 95 (KRD),4 Monte Carlo,VaR from the key-rate-duration linear P&L.,"#,##0",2106093.8099412224
+Parallel Vol (annual),4 Monte Carlo,Annual parallel-shift volatility assumption (100bp) used by the parametric VaR.,0.00%,0.01
+Parametric VaR 95,4 Monte Carlo,Delta-normal VaR: z x ModDur x sigma x MV.,"#,##0",2286546.318893955
+Convexity Cushion at VaR 95,4 Monte Carlo,How much smaller the simulated loss is than the linear (delta-normal) loss.,"#,##0",162225.3924528202
+VaR Limit % of MV,4 Monte Carlo,Illustrative policy limit (editable).,0.0%,0.07
+VaR Limit Status,4 Monte Carlo,Traffic light used on the dashboard cards.,@,OK
+Risk Health Score,4 Monte Carlo,"Gamified 0-100 score: 100 = no risk, ~20 = at limit. Used by the Bond Risk Lab.",0,24.271838022647174
+Total KRD,5 Key Rate Duration,Sum of the 10 key-rate durations (= portfolio modified duration within 1%).,0.000,4.336088698955624
+KRD Share %,5 Key Rate Duration,Share of duration risk at the tenor in context.,0.0%,1.0
+Key Rate DV01 INR,5 Key Rate Duration,INR per bp for a 1bp move at the tenor in context.,"#,##0",13901.216775642555
+KRD Contribution (heatmap),5 Key Rate Duration,Rating x tenor heatmap value.,0.00,4.336088698955624
+Short End Share (<=2Y),5 Key Rate Duration,Share of KRD in 3M-2Y.,0.0%,0.15416622125330728
+Long End Share (>=10Y),5 Key Rate Duration,Share of KRD in 10Y-30Y.,0.0%,0.507435329239762
+Hedge Notional for DV01 Target,5 Key Rate Duration,Rough 10Y pay-fixed swap notional for a 90% DV01 reduction (swap DV01 ~ 0.0008 INR/INR notional per bp). See agent.hedge() for the exact version.,"#,##0",
+Latest Curve Date,6 Yield Curve,Most recent curve date in context.,yyyy-mm-dd,
+Average Yield,6 Yield Curve,Average par yield for the tenor/date in context.,0.00%,
+Yield 10Y,6 Yield Curve,10-year yield in context.,0.00%,
+Slope 10Y-2Y (bp),6 Yield Curve,Curve slope.,0,
+Slope 10Y-3M (bp),6 Yield Curve,Curve slope vs the money-market end.,0,
+Curve Shape,6 Yield Curve,Text label for the curve shape.,@,
+Yield Change vs Previous Curve (bp),6 Yield Curve,Change in the average yield versus the previous curve date (irregular spacing).,0.0,
+NS R2 (latest),6 Yield Curve,Nelson-Siegel R-squared on the latest curve date.,0.000,
+NS RMSE bp (avg),6 Yield Curve,Average Nelson-Siegel RMSE across the 23 dates.,0.0,
+Best Model RMSE,7 Machine Learning,Lowest held-out-bond RMSE among single models.,0.000,0.8763303294875585
+Best Model Name,7 Machine Learning,Name of the best single model.,@,
+ML Mean Abs Error vs Truth (pp),7 Machine Learning,Average absolute error of the ensemble price-change forecast (percentage points).,0.000,
+Duration+Convexity Mean Abs Error (pp),7 Machine Learning,Same for the analytical approximation.,0.000,
+Duration-only Mean Abs Error (pp),7 Machine Learning,Same for duration only.,0.000,
+Convexity Benefit (pp),7 Machine Learning,Accuracy gained by adding convexity.,0.000,
+Feature Importance,7 Machine Learning,"Importance of the feature in context (use feature on the axis, Model as legend).",0.0%,
